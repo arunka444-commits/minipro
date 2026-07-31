@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>patient Registration</title>
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="page-actions">
+        <a href="{% url 'login_view' %}" class="logout-btn">Logout</a>
+    </div>
+
+    <form action="{% url 'db' %}" method="post" enctype="multipart/form-data" class="form-card">
+        {% csrf_token %}
+
+        <h2>patient Registration</h2>
+
+        <div class="input-group">
+            <label>Name</label>
+            <input type="text" name="name">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="number" name="phonenumber">
+        </div>
+
+        <div class="input-group">
+            <label>Age</label>
+            <input type="text" name="age">
+        </div>
+
+         <div class="input-group">
+            <label>Patient ID</label>
+            <input type="number" name="patientid">
+        </div>
+
+        <div class="input-group">
+            <label>Gender</label>
+            <div class="radio-group">
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+            </div>
+        </div>
+
+        <input class="uploadbt" type="file" name="image" accept="image/*" required></input>
+
+        <button type="submit">Register</button>
+        <a class="tablestyle" href="{% url 'table' %}">View Patient</a>
+    </form>
+</div>
+
+</body>
+</html>

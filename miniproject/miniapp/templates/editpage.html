@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/editpage.css' %}">
+</head>
+<body>
+
+<form action="{% url 'editdetail' pro.id %}" method="post" class="form-card">
+    {% csrf_token %}
+
+    <h2>✏️ Edit patient Details</h2>
+
+    <div class="input-group">
+        <label>👤 Name</label>
+        <input type="text" name="name" value="{{ pro.name }}" placeholder="Enter Name">
+    </div>
+
+    <div class="input-group">
+        <label>📧 Email</label>
+        <input type="email" name="email" value="{{ pro.mail }}" placeholder="Enter Email">
+    </div>
+
+    <div class="input-group">
+        <label>📱 Phone Number</label>
+        <input type="number" name="phonenumber" value="{{ pro.phonenumber }}" placeholder="Enter Phone Number">
+    </div>
+
+    <div class="input-group">
+        <label>Patient DI</label>
+        <input type="number" name="patientid" value="{{ pro.patientid }}" placeholder="Enter Patient id">
+    </div>
+
+    <div class="input-group">
+        <label>🚻 Gender</label>
+
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="gender" value="Male"
+                {% if pro.gender == "Male" %}checked{% endif %}>
+                Male
+            </label>
+
+            <label>
+                <input type="radio" name="gender" value="Female"
+                {% if pro.gender == "Female" %}checked{% endif %}>
+                Female
+            </label>
+        </div>
+    </div>
+
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>🎂 Age</label>
+        <input type="number" name="age" value="{{ pro.age }}" placeholder="Age">
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">💾 Update Patient</button>
+        <a href="{% url 'table' %}" class="btn btn-secondary">⬅ Back to Patient List</a>
+    </div>
+
+</form>
+
+</body>
+</html>

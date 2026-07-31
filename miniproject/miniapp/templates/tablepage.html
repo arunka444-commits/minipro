@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Details</title>
+
+    <link rel="stylesheet" href="{% static 'css/table.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="table-header">
+        <h1>📋 Patient Details</h1>
+        <a href="{% url 'login_view' %}" class="logout-btn">Logout</a>
+    </div>
+    
+    
+
+    <div class="table-box">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Gender</th>
+                    <th>patientid</th>
+                    <th>Age</th>
+                    <th colspan="2">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for i in p %}
+                <tr>
+                    <td>{{ i.id }}</td>
+                    <td>
+                        <a href="{% url 'patientdetail_view' i.id %}">{{ i.name }}</a>
+                    </td>
+                    <td>{{ i.mail }}</td>
+                    <td>{{ i.phonenumber }}</td>
+                    <td>{{ i.gender }}</td>
+                    <td>{{ i.patientid }}</td>
+                    <td>{{ i.age }}</td>
+                    
+
+                    <td>
+                        <a href="{% url 'edit' i.id %}" class="edit-btn">
+                            ✏ Edit
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'delete' i.id %}" class="delete-btn">
+                            🗑 Delete
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'register_view' %}" class="add-patient-btn">
+    ➕ Add New Patient
+</a>
+
+
+</div>
+
+</body>
+</html>

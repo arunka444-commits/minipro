@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Details</title>
+
+    <link rel="stylesheet" href="{% static 'css/patientdetail.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="page-actions">
+        <a href="{% url 'login_view' %}" class="logout-btn" style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none; background:linear-gradient(135deg, #ff4b5c, #d63031); color:white; padding:12px 24px; border-radius:10px; font-weight:700; font-size:15px; letter-spacing:0.5px; line-height:1; box-shadow:0 10px 25px rgba(255,75,92,0.28); border:1px solid rgba(255,255,255,0.2);">Logout</a>
+    </div>
+
+    <div class="card">
+
+        <div class="profile">
+
+            {% if patient.image %}
+                <img src="{{ patient.image.url }}" alt="Patient Image">
+            {% else %}
+                no image
+            {% endif %}
+
+            <h2>{{ patient.name }}</h2>
+            <span>Patient ID : {{ patient.patientid }}</span>
+
+        </div>
+
+        <div class="details">
+
+            <div class="row">
+                <span>ID</span>
+                <p>{{ patient.id }}</p>
+            </div>
+
+            <div class="row">
+                <span>Email</span>
+                <p>{{ patient.mail }}</p>
+            </div>
+
+            <div class="row">
+                <span>Phone</span>
+                <p>{{ patient.phonenumber }}</p>
+            </div>
+
+            <div class="row">
+                <span>Gender</span>
+                <p>{{ patient.gender }}</p>
+            </div>
+
+            <div class="row">
+                <span>Age</span>
+                <p>{{ patient.age }}</p>
+            </div>
+            
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,514 @@
+/* =====================================================
+   REGISTER.CSS - PATIENT REGISTRATION FORM
+   Cinematic Professional Healthcare Design
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   BACKGROUND & LAYOUT
+   ===================================== */
+
+body {
+    background: linear-gradient(135deg, #0f4c75 0%, #1e293b 50%, #0f172a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(59, 206, 246, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =====================================
+   CONTAINER & FORM CARD
+   ===================================== */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.page-actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.logout-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #ff4b5c;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(255, 75, 92, 0.25);
+}
+
+.logout-btn:hover {
+    background: #d63031;
+    transform: translateY(-2px);
+}
+
+.form-card {
+    position: relative;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(25px);
+    border: 2px solid rgba(59, 130, 246, 0.25);
+    border-radius: 30px;
+    padding: 50px 45px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    animation: slideInUp 0.8s ease-out;
+    overflow: hidden;
+}
+
+.form-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(59, 206, 246, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.form-card::after {
+    content: "";
+    position: absolute;
+    bottom: -50%;
+    left: -50%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite 2s;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+/* =====================================
+   FORM HEADING
+   ===================================== */
+
+.form-card h2 {
+    text-align: center;
+    color: white;
+    margin-bottom: 10px;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 2;
+}
+
+.form-card .subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 40px;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    z-index: 2;
+}
+
+/* =====================================
+   FORM INPUTS
+   ===================================== */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.input-group label {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid rgba(59, 130, 246, 0.35);
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-weight: 500;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #60a5fa;
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+    transform: translateY(-2px);
+}
+
+textarea {
+    resize: none;
+    height: 100px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =====================================
+   RADIO BUTTONS & FILE UPLOAD
+   ===================================== */
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    color: white;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+.radio-group input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #60a5fa;
+}
+
+.radio-group label:hover {
+    color: #60a5fa;
+}
+
+.file-input-wrapper {
+    position: relative;
+    margin-bottom: 22px;
+    z-index: 2;
+}
+
+.file-input-wrapper label {
+    display: block;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+input[type="file"] {
+    padding: 14px 18px !important;
+    cursor: pointer;
+}
+
+/* =====================================
+   BUTTONS
+   ===================================== */
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3b82f6, #59e0ff);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    margin-top: 15px;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    transition: left 0.5s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(59, 130, 246, 0.4);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+/* =====================================
+   FORM LINKS
+   ===================================== */
+
+.form-link {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    text-decoration: none;
+    color: #60a5fa;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+.form-link:hover {
+    color: #a78bfa;
+    transform: translateY(-2px);
+}
+
+.form-link span {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* =====================================
+   SUCCESS MESSAGE
+   ===================================== */
+
+.alert {
+    position: relative;
+    z-index: 2;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    animation: slideInDown 0.5s ease-out;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 2px solid #10b981;
+    color: #a7f3d0;
+}
+
+.alert-error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 2px solid #ef4444;
+    color: #fca5a5;
+}
+
+/* =====================================
+   TWO COLUMN LAYOUT (Optional)
+   ===================================== */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-row .input-group {
+    margin-bottom: 0;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+   ===================================== */
+
+@media (max-width: 700px) {
+    .form-card {
+        padding: 35px 25px;
+    }
+
+    .form-card h2 {
+        font-size: 28px;
+    }
+
+    .input-group {
+        margin-bottom: 18px;
+    }
+
+    .radio-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    button {
+        padding: 13px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px;
+    }
+
+    .form-card {
+        padding: 25px 20px;
+    }
+
+    .form-card h2 {
+        font-size: 24px;
+    }
+
+    .form-card .subtitle {
+        font-size: 13px;
+    }
+
+    input,
+    textarea,
+    select {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .input-group label {
+        font-size: 12px;
+    }
+
+    .radio-group label {
+        font-size: 14px;
+    }
+}
+
+
+/* ===============================
+   TABLE PAGE BUTTON
+   =============================== */
+
+.tablestyle{
+    display: inline-block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.15);
+    transition: all 0.35s ease;
+    box-shadow: 0 12px 30px rgba(59,130,246,0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.tablestyle::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.18);
+    transition: left 0.5s ease;
+}
+
+.tablestyle:hover::before{
+    left: 100%;
+}
+
+.tablestyle:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(59,130,246,0.4);
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+}
+
+.tablestyle:active{
+    transform: translateY(-1px);
+}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+
+
+{% block title %}Registered Users{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/admindetails.css' %}">
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>Admin</h1>
+        <a href="{% url 'login_view' %}" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="card-container">
+
+        {% for user in users %}
+
+        <div class="user-card">
+
+            <div class="profile">
+                <div class="avatar">
+                    {{ user.first_name|first }}{{ user.last_name|first }}
+                </div>
+
+                <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+                <p>@{{ user.username }}</p>
+            </div>
+
+            <div class="details">
+
+                <div class="row">
+                    <span>User ID</span>
+                    <p>{{ user.id }}</p>
+                </div>
+
+                <div class="row">
+                    <span>Username</span>
+                    <p>{{ user.username }}</p>
+                </div>
+
+                <div class="row">
+                    <span>Email</span>
+                    <p>{{ user.email }}</p>
+                </div>
+
+                <div class="row">
+                    <span>First Name</span>
+                    <p>{{ user.first_name }}</p>
+                </div>
+
+                <div class="row">
+                    <span>Last Name</span>
+                    <p>{{ user.last_name }}</p>
+                </div>
+
+                <div class="row">
+                    <span>Date Joined</span>
+                    <p>{{ user.date_joined|date:"d M Y" }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h2>No Users Found</h2>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

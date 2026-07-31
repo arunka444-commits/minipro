@@ -1,0 +1,592 @@
+/* =====================================================
+   TABLEPAGE.CSS - PATIENT TABLE VIEW
+   Cinematic Professional Healthcare Design
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   BACKGROUND & LAYOUT
+   ===================================== */
+
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f4c75 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =====================================
+   NAVBAR
+   ===================================== */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    margin: -40px -20px 40px -20px;
+    padding: 0 20px;
+}
+
+nav a {
+    position: relative;
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 50px;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+
+nav a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-radius: 50px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+    z-index: -1;
+}
+
+nav a:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+}
+
+/* =====================================
+   CONTAINER & HEADER
+   ===================================== */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logout-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #ff4b5c;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(255, 75, 92, 0.25);
+}
+
+.logout-btn:hover {
+    background: #d63031;
+    transform: translateY(-2px);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.table-header h1 {
+    color: white;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.table-header h1 span {
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.add-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+
+.add-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    transition: left 0.5s ease;
+}
+
+.add-btn:hover::before {
+    left: 100%;
+}
+
+.add-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(59, 130, 246, 0.4);
+}
+
+/* =====================================
+   TABLE WRAPPER
+   ===================================== */
+
+.table-wrapper {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(25px);
+    border: 2px solid rgba(59, 130, 246, 0.25);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    position: relative;
+    animation: slideInUp 0.8s ease-out;
+    overflow-x: auto;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   TABLE STYLING
+   ===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+}
+
+thead {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.15));
+    border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+}
+
+th {
+    padding: 20px 20px;
+    text-align: left;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    color: #60a5fa;
+    text-transform: uppercase;
+}
+
+tbody tr {
+    border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+    background: rgba(59, 130, 246, 0.1);
+    transform: scale(1.01);
+}
+
+td {
+    padding: 18px 20px;
+    font-size: 15px;
+    color: #e2e8f0;
+}
+
+td img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+td img:hover {
+    border-color: #60a5fa;
+    transform: scale(1.1);
+}
+
+/* =====================================
+   ACTION BUTTONS
+   ===================================== */
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-view,
+.btn-edit,
+.btn-delete {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-view::before,
+.btn-edit::before,
+.btn-delete::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-view {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    color: white;
+}
+
+.btn-view:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+}
+
+.btn-edit {
+    background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    color: white;
+}
+
+.btn-edit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+}
+
+.btn-delete {
+    background: linear-gradient(135deg, #ef4444, #f87171);
+    color: white;
+}
+
+.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+}
+
+/* =====================================
+   EMPTY STATE
+   ===================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+}
+
+.empty-state h3 {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   PAGINATION
+   ===================================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.pagination a,
+.pagination span {
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    background: rgba(59, 130, 246, 0.2);
+    transition: all 0.3s ease;
+    font-weight: 700;
+    border: 2px solid rgba(59, 130, 246, 0.2);
+}
+
+.pagination a:hover {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-color: #60a5fa;
+    transform: translateY(-2px);
+}
+
+.pagination span.current {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-color: #60a5fa;
+    cursor: default;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+   ===================================== */
+
+@media (max-width: 900px) {
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .table-header h1 {
+        font-size: 32px;
+    }
+
+    th, td {
+        padding: 15px 12px;
+        font-size: 14px;
+    }
+
+    th {
+        font-size: 13px;
+    }
+
+    .action-buttons {
+        gap: 8px;
+    }
+
+    .btn-view, .btn-edit, .btn-delete {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px;
+        margin: -40px -20px 30px -20px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 8px 16px;
+    }
+
+    .table-wrapper {
+        border-radius: 15px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 12px 8px;
+    }
+
+    th {
+        font-size: 11px;
+    }
+
+    td img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .btn-view, .btn-edit, .btn-delete {
+        width: 100%;
+        justify-content: center;
+        padding: 8px;
+    }
+
+    .table-header h1 {
+        font-size: 24px;
+    }
+
+    .add-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Horizontal scroll indicator for mobile */
+@media (max-width: 600px) {
+    .table-wrapper {
+        border-bottom: 3px dashed rgba(59, 130, 246, 0.3);
+    }
+
+    .table-wrapper::after {
+        content: "← Scroll →";
+        display: block;
+        text-align: center;
+        padding: 10px;
+        color: #60a5fa;
+        font-size: 12px;
+        font-weight: 700;
+    }
+}
+
+
+/* ===============================
+   ADD NEW PATIENT BUTTON
+   =============================== */
+
+.add-patient-btn{
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    transition: all 0.35s ease;
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.add-patient-btn::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    transition: left 0.5s ease;
+}
+
+.add-patient-btn:hover::before{
+    left: 100%;
+}
+
+.add-patient-btn:hover{
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #0284c7, #1d4ed8);
+    box-shadow: 0 18px 35px rgba(37, 99, 235, 0.45);
+}
+
+.add-patient-btn:active{
+    transform: translateY(-1px);
+}
+
+
+/* ==========================
+   EDIT BUTTON
+   ========================== */
+
+.edit-btn{
+    display: inline-block;
+    padding: 10px 18px;
+    background: #ffffff;
+    color: #1e293b;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    transition: 0.3s ease;
+}
+
+.edit-btn:hover{
+    background: #f1f5f9;
+    color: #0f172a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+}
+
+
+/* ==========================
+   DELETE BUTTON
+   ========================== */
+
+.delete-btn{
+    display: inline-block;
+    padding: 10px 18px;
+    background: #dc2626;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 2px solid #dc2626;
+    transition: 0.3s ease;
+}
+
+.delete-btn:hover{
+    background: #b91c1c;
+    border-color: #b91c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(220,38,38,0.4);
+}
+
